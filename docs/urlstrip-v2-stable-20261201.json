@@ -1,0 +1,29 @@
+{
+  "decision": "GO",
+  "asOf": "2026-12-01",
+  "authorization": "Jim explicitly approved both named Beta changes for Stable; parent task relay.",
+  "sourceCommit": "a486ff3cc7b3caec4c6e249737e24307e42cb10c",
+  "siteBaseline": "846b022dc9cadee91a9f9516a9da4970fbf9d9f8",
+  "candidateVersion": "2026.11.18.2",
+  "previousStable": "2026.10.31.5",
+  "approvedBatches": [
+    "2026.11.17.1 global campaign_id/ad_id removal preserving filter.v.availability",
+    "2026.11.18.2 Instagram Stories hvrq removal"
+  ],
+  "gates": {
+    "approval": "explicit both-batch Stable approval",
+    "soak": "14 days attribution; 13 days hvrq; explicit owner promotion instruction",
+    "breakageReview": "clear: prior physical comparison for hvrq, approved narrow unknown-purpose policy; no new breakage evidence; fresh synthetic functional-state/authority/path/byte-preservation checks pass",
+    "exactScope": "all previous Stable envelopes identical; exactly globalAttributionIDs and instagramStorySharingMetadata appended; ClearURLs unchanged; both assets byte-identical to signed approved Beta",
+    "signature": "production Ed25519 v2 domain, independent desktop/iOS trust parity; pointer equals immutable",
+    "livePreflight": "reviewed deterministic verifier authenticated current v2 Stable and exact Beta",
+    "regressions": "fresh full browser suite including Stable and Beta payloads, signed-feed whole-rule integrity/tamper tests PASS; unchanged Swift 965/0 and macOS Rust 1/0 evidence reused from source docs/rules/evidence/2026.11.18.2/prepublication.json",
+    "build": "Hugo production PASS; privacy and broker-guide gates PASS",
+    "boundaries": "v1 Stable/Beta and v2 Beta unchanged; no app/native engine/trust changes"
+  },
+  "manifestSHA256": "05a4be0ec92160d322d7253ee533e1f8f6f1a70d79af71f1b285ca2f4cf4763d",
+  "signatureSHA256": "11a0636b074a351e2ef060f8a4b036891fb020479826bcd21e0660331591440b",
+  "rollback": "previous immutable retained; clients with signed high-water reject downgrade, so functional rollback requires a newer owner-authorized signed package",
+  "remaining": "Publish then verify exact workflow and canonical live signed bytes. This GO is not deployment proof.",
+  "legacyReport": "generate-rule-promotion-report.mjs supports schema1 only; v2 gates evaluated here plus mandatory signed-feed tests instead of weakening released-iOS v1 validation."
+}

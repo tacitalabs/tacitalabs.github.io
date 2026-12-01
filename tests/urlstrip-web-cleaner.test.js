@@ -38,9 +38,9 @@ function test(name, fn) {
 
 // v2 Beta feed-only policy proof with the existing shipped cleaner implementation.
 // This does not change the production browser's v1 feed selection.
-test('v2 Beta global attribution IDs preserve functional state and raw query bytes', () => {
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'static/urlstrip/rules/v2/beta/manifest.json')));
-  const dir = path.join(root, 'static/urlstrip/rules/v2/beta', manifest.currentVersion);
+for (const channel of ['stable','beta']) test(`v2 ${channel} global attribution IDs preserve functional state and raw query bytes`, () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, `static/urlstrip/rules/v2/${channel}/manifest.json`)));
+  const dir = path.join(root, `static/urlstrip/rules/v2/${channel}`, manifest.currentVersion);
   const project = name => {
     const doc = JSON.parse(fs.readFileSync(path.join(dir, name)));
     return {providers:Object.fromEntries(doc.rules.map(rule => {
@@ -576,10 +576,10 @@ test('Reddit privacy rewrite uses Redlib and skips redd.it shortlinks', () => {
   assert.equal(shortlink.status, 'unchanged');
 });
 
-test("v2 Beta Stories hvrq exact scope and preserved bytes", () => {
- const manifest=JSON.parse(fs.readFileSync(path.join(root,"static/urlstrip/rules/v2/beta/manifest.json")));
+for (const channel of ["stable","beta"]) test(`v2 ${channel} Stories hvrq exact scope and preserved bytes`, () => {
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,`static/urlstrip/rules/v2/${channel}/manifest.json`)));
  assert.equal(manifest.currentVersion,"2026.11.18.2");
- const dir=path.join(root,"static/urlstrip/rules/v2/beta",manifest.currentVersion);
+ const dir=path.join(root,`static/urlstrip/rules/v2/${channel}`,manifest.currentVersion);
  const project=name=>({providers:Object.fromEntries(JSON.parse(fs.readFileSync(path.join(dir,name))).rules.map(r=>[r.id,{...r.match,...r.action}]))});
  const e=URLStrip.createEngine(project("data.min.json"),project("urlstrip-supplementary.json"));
  const cases=JSON.parse(fs.readFileSync(path.join(__dirname,"fixtures/instagram-stories-metadata.json")));

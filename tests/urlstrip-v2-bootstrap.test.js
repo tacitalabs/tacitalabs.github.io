@@ -6,7 +6,7 @@ const trust = JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/rule-feed
 const root = path.join(__dirname,'../static/urlstrip/rules');
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 for (const channel of ['stable','beta']) {
- const version = channel === 'beta' ? '2026.11.18.2' : '2026.10.31.5';
+ const version = '2026.11.18.2';
  const dir=path.join(root,'v2',channel), immutable=path.join(dir,version);
  const raw=fs.readFileSync(path.join(dir,'manifest.json')), sigraw=fs.readFileSync(path.join(dir,'manifest.sig'));
  assert.deepEqual(raw,fs.readFileSync(path.join(immutable,'manifest.json')));
@@ -23,7 +23,7 @@ for (const channel of ['stable','beta']) {
   assert.equal(file.url,`https://www.tacitalabs.com/urlstrip/rules/v2/${channel}/${version}/${file.path}`);
   const bytes=fs.readFileSync(path.join(immutable,file.path));assert.equal(bytes.length,file.bytes);assert.equal(sha(bytes),file.sha256);
   const doc=JSON.parse(bytes), baseline=JSON.parse(fs.readFileSync(path.join(root,'2026.10.29.1',file.path))).providers;
-  const additions = channel === 'beta' && file.kind === 'urlstrip-supplementary' ? ['globalAttributionIDs','instagramStorySharingMetadata'] : [];
+  const additions = file.kind === 'urlstrip-supplementary' ? ['globalAttributionIDs','instagramStorySharingMetadata'] : [];
   assert.equal(doc.schemaVersion,2);assert.equal(doc.rules.length,Object.keys(baseline).length + additions.length);
   assert(!bytes.toString().toLowerCase().includes('rockchasing'));
   assert.deepEqual(doc.rules.map(r=>r.id).sort(),[...Object.keys(baseline),...additions].sort());
