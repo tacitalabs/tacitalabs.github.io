@@ -1,0 +1,10 @@
+{
+  "product": "URLStrip",
+  "desktop": {
+    "currentVersion": "1.5.3",
+    "currentBuild": 33,
+    "releaseDate": "2026-11-25",
+    "notesUrl": "https://www.tacitalabs.com/urlstrip/releases/1.5.3.html",
+    "downloadUrl": "https://www.tacitalabs.com/download.html"
+  }
+}
