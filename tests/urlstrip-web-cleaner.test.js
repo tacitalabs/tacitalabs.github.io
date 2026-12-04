@@ -62,6 +62,29 @@ for (const channel of ['stable','beta']) test(`v2 ${channel} global attribution 
   }
 });
 
+test('v2 Beta eBay item attribution preserves unclassified and functional raw state', () => {
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'static/urlstrip/rules/v2/beta/manifest.json')));
+ assert.equal(manifest.currentVersion,'2026.12.04.1');
+ const dir=path.join(root,'static/urlstrip/rules/v2/beta',manifest.currentVersion);
+ const project=name=>({providers:Object.fromEntries(JSON.parse(fs.readFileSync(path.join(dir,name))).rules.map(r=>[r.id,{...r.match,...r.action}]))});
+ const candidate=URLStrip.createEngine(project('data.min.json'),project('urlstrip-supplementary.json'));
+ const keep='var=synthetic-variation&keep=alpha%2fbeta&literal=a+b&bare&keep=%7e&mkcids=keep&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic';
+ for(const host of ['ebay.com','www.ebay.com']) {
+  const base='https://'+host+'/itm/123456789012',expected=base+'?'+keep+'#details';
+  const result=URLStrip.cleanUrl(candidate,base+'?mkevt=1&'+keep+'&mkcid=8&mkevt=2#details');
+  assert.equal(result.cleanedUrl,expected);assert.deepEqual(result.removedQueryParameters,['mkevt','mkcid','mkevt']);
+  assert.equal(URLStrip.cleanUrl(candidate,expected).status,'unchanged');
+  const query='mkevt=1&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=7&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic%7E1&crd=synthetic&segname&recoId=synthetic&recoPos=1';
+  const shape=URLStrip.cleanUrl(candidate,base+'?'+query);
+  assert.equal(shape.cleanedUrl,base+'?'+query.split('&').filter(t=>!['mkevt','mkcid'].includes(t.split('=')[0])).join('&'));
+  assert.deepEqual(shape.removedQueryParameters,['mkevt','mkcid']);
+ }
+ for(const base of ['https://sub.ebay.com/itm/123456789012','https://ebay.com.example/itm/123456789012','https://ebay.com@evil.example/itm/123456789012','https://user@ebay.com/itm/123456789012','https://@ebay.com/itm/123456789012','https://ebay.com:443/itm/123456789012','https://ebay.com:8443/itm/123456789012','https://ebay.com/cart','https://ebay.com/itm/not-numeric','http://ebay.com/itm/123456789012']) {
+  const input=base+'?mkevt=1&mkcid=8',result=URLStrip.cleanUrl(candidate,input);
+  assert.equal(result.status,'unchanged');assert.equal(result.originalUrl,input);
+ }
+});
+
 console.log(`compiled providers: ${engine.providers.length}; skipped: ${engine.skippedProviders.length}`);
 assert.ok(engine.providers.length > 200, 'should compile the bundled provider set');
 
@@ -578,7 +601,7 @@ test('Reddit privacy rewrite uses Redlib and skips redd.it shortlinks', () => {
 
 for (const channel of ["stable","beta"]) test(`v2 ${channel} Stories hvrq exact scope and preserved bytes`, () => {
  const manifest=JSON.parse(fs.readFileSync(path.join(root,`static/urlstrip/rules/v2/${channel}/manifest.json`)));
- assert.equal(manifest.currentVersion,"2026.11.18.2");
+ assert.equal(manifest.currentVersion,channel === "beta" ? "2026.12.04.1" : "2026.11.18.2");
  const dir=path.join(root,`static/urlstrip/rules/v2/${channel}`,manifest.currentVersion);
  const project=name=>({providers:Object.fromEntries(JSON.parse(fs.readFileSync(path.join(dir,name))).rules.map(r=>[r.id,{...r.match,...r.action}]))});
  const e=URLStrip.createEngine(project("data.min.json"),project("urlstrip-supplementary.json"));

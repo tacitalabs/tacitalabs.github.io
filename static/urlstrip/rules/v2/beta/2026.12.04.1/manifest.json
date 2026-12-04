@@ -1,0 +1,30 @@
+{
+  "product": "URLStrip",
+  "kind": "rules",
+  "schemaVersion": 2,
+  "channel": "beta",
+  "currentVersion": "2026.12.04.1",
+  "publishedAt": "2026-12-04T14:47:05.532Z",
+  "files": [
+    {
+      "kind": "clearurls",
+      "path": "data.min.json",
+      "url": "https://www.tacitalabs.com/urlstrip/rules/v2/beta/2026.12.04.1/data.min.json",
+      "sha256": "5edecb154aa023560c78a580e71014cc5631f2bc66efa1440cdf750aa21a07a3",
+      "bytes": 137744
+    },
+    {
+      "kind": "urlstrip-supplementary",
+      "path": "urlstrip-supplementary.json",
+      "url": "https://www.tacitalabs.com/urlstrip/rules/v2/beta/2026.12.04.1/urlstrip-supplementary.json",
+      "sha256": "45c241ae0d9b8b1ab5f3b43579f0595ce3cb9c627b269eb29cbc61fb5e872852",
+      "bytes": 44987
+    }
+  ],
+  "notes": [
+    "Remove documented eBay attribution parameters mkevt and mkcid only from HTTPS ebay.com and www.ebay.com numeric item routes.",
+    "Preserve variation selection, unknown parameters and exact untouched query bytes. Other reported metadata is not classified for removal.",
+    "Append one provider to authenticated v2 Beta 2026.11.18.2; all existing rules unchanged.",
+    "V2-capable clients only. Stable and legacy v1 feeds unchanged. No app release."
+  ]
+}
