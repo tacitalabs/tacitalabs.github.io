@@ -1,0 +1,117 @@
+{
+  "policy": "Exact owner-reported unnecessary metadata; purposes unknown, not proven tracking",
+  "positives": [
+    {
+      "input": "https://ebay.com/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic#details",
+      "expected": "https://ebay.com/itm/123456789012#details",
+      "removed": [
+        "mkevt",
+        "plmtId",
+        "mesgId",
+        "mkpid",
+        "emsid",
+        "mkcid",
+        "ch",
+        "euid",
+        "bu",
+        "trkId",
+        "cnvId",
+        "cnvCtxId",
+        "osub",
+        "crd",
+        "segname",
+        "recoId",
+        "recoPos"
+      ]
+    },
+    {
+      "input": "https://ebay.com/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic&var=123456789013&quantity=2&keep=alpha%2fbeta&literal=a+b&bare&keep=%7e&unknown=keep&plmtIds=keep&my_recoId=keep&recoPosExtra=keep&recoPos=synthetic-duplicate&plmtId=#details",
+      "expected": "https://ebay.com/itm/123456789012?var=123456789013&quantity=2&keep=alpha%2fbeta&literal=a+b&bare&keep=%7e&unknown=keep&plmtIds=keep&my_recoId=keep&recoPosExtra=keep#details",
+      "removed": [
+        "mkevt",
+        "plmtId",
+        "mesgId",
+        "mkpid",
+        "emsid",
+        "mkcid",
+        "ch",
+        "euid",
+        "bu",
+        "trkId",
+        "cnvId",
+        "cnvCtxId",
+        "osub",
+        "crd",
+        "segname",
+        "recoId",
+        "recoPos",
+        "recoPos",
+        "plmtId"
+      ]
+    },
+    {
+      "input": "https://www.ebay.com/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic#details",
+      "expected": "https://www.ebay.com/itm/123456789012#details",
+      "removed": [
+        "mkevt",
+        "plmtId",
+        "mesgId",
+        "mkpid",
+        "emsid",
+        "mkcid",
+        "ch",
+        "euid",
+        "bu",
+        "trkId",
+        "cnvId",
+        "cnvCtxId",
+        "osub",
+        "crd",
+        "segname",
+        "recoId",
+        "recoPos"
+      ]
+    },
+    {
+      "input": "https://www.ebay.com/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic&var=123456789013&quantity=2&keep=alpha%2fbeta&literal=a+b&bare&keep=%7e&unknown=keep&plmtIds=keep&my_recoId=keep&recoPosExtra=keep&recoPos=synthetic-duplicate&plmtId=#details",
+      "expected": "https://www.ebay.com/itm/123456789012?var=123456789013&quantity=2&keep=alpha%2fbeta&literal=a+b&bare&keep=%7e&unknown=keep&plmtIds=keep&my_recoId=keep&recoPosExtra=keep#details",
+      "removed": [
+        "mkevt",
+        "plmtId",
+        "mesgId",
+        "mkpid",
+        "emsid",
+        "mkcid",
+        "ch",
+        "euid",
+        "bu",
+        "trkId",
+        "cnvId",
+        "cnvCtxId",
+        "osub",
+        "crd",
+        "segname",
+        "recoId",
+        "recoPos",
+        "recoPos",
+        "plmtId"
+      ]
+    }
+  ],
+  "negatives": [
+    "http://ebay.com/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://sub.ebay.com/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://ebay.com.example/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://ebay.com@evil.example/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://user@ebay.com/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://@ebay.com/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://ebay.com:443/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://ebay.com:8443/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://other.example/itm/123456789012?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://ebay.com/cart?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://ebay.com/itm/not-numeric?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://ebay.com/itm/123456789012/more?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://ebay.com/itm/123456789012/?mkevt=synthetic&plmtId=synthetic&mesgId=synthetic&mkpid=synthetic&emsid=synthetic&mkcid=synthetic&ch=synthetic&euid&bu=synthetic&trkId=synthetic&cnvId=synthetic&cnvCtxId=synthetic&osub=synthetic&crd=synthetic&segname&recoId=synthetic&recoPos=synthetic",
+    "https://ebay.com/itm/123456789012?var=123456789013&quantity=2&keep=alpha%2fbeta&literal=a+b&bare&keep=%7e&unknown=keep&plmtIds=keep&my_recoId=keep&recoPosExtra=keep#details"
+  ]
+}
