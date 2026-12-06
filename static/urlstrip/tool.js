@@ -15,7 +15,7 @@
   const resultLabel = tool.querySelector('[data-result-label]');
   const resultUrlWrap = tool.querySelector('[data-result-url-wrap]');
   const resultDetails = tool.querySelector('[data-result-details]');
-  const redditRewriteToggle = tool.querySelector('[data-privacy-rewrite-reddit]');
+
 
   let engine = null;
   let lastCleanedUrl = '';
@@ -77,7 +77,7 @@
     output.value = result.originalUrl;
     lastCleanedUrl = result.originalUrl;
     resultDetails.replaceChildren();
-    appendText(resultDetails, 'p', result.message || 'URLStrip did not find known tracking parameters, supported redirect wrappers, or enabled privacy rewrites in this link.');
+    appendText(resultDetails, 'p', result.message || 'URLStrip did not find known tracking parameters or supported redirect wrappers in this link.');
   }
 
   function showCleaned(result) {
@@ -109,11 +109,6 @@
 
   }
 
-  function privacyRedirectSettings() {
-    return {
-      redditRedirectEnabled: Boolean(redditRewriteToggle && redditRewriteToggle.checked),
-    };
-  }
 
   function showError(message) {
     resultPanel.hidden = false;
@@ -137,7 +132,7 @@
     }
 
     try {
-      const result = window.URLStripWeb.cleanUrl(engine, value, { privacyRedirectSettings: privacyRedirectSettings() });
+      const result = window.URLStripWeb.cleanUrl(engine, value);
       if (result.status === 'invalid') showInvalid(result);
       else if (result.status === 'unchanged') showUnchanged(result);
       else showCleaned(result);
@@ -153,8 +148,7 @@
 
   cleanButton.addEventListener('click', runClean);
 
-  if (xRewriteToggle) xRewriteToggle.addEventListener('change', runClean);
-  if (redditRewriteToggle) redditRewriteToggle.addEventListener('change', runClean);
+
 
   clearButton.addEventListener('click', () => {
     input.value = '';

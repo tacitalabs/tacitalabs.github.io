@@ -16,7 +16,6 @@
 
   const MAX_REDIRECT_DEPTH = 5;
   const MAX_INPUT_LENGTH = 16 * 1024;
-  const DEFAULT_REDDIT_FRONTEND_BASE_URL = 'https://redlib.catsarch.com';
   const REDDIT_HOSTS = new Set(['reddit.com', 'www.reddit.com', 'old.reddit.com', 'new.reddit.com', 'm.reddit.com', 'np.reddit.com']);
 
   const CATEGORIES = {
@@ -279,45 +278,8 @@
     return normalized.endsWith('/') ? normalized.slice(0, -1) : normalized;
   }
 
-  function applyPrivacyRedirect(urlString, settings = {}) {
-    let url;
-    try {
-      url = new URL(urlString);
-    } catch (_) {
-      return null;
-    }
-
-    const host = url.hostname.toLowerCase();
-    let service = null;
-    let frontendBaseUrl = null;
-
-    if (settings.redditRedirectEnabled && REDDIT_HOSTS.has(host)) {
-      service = 'reddit';
-      frontendBaseUrl = normalizedFrontendBaseUrl(settings.redditFrontendBaseURL, DEFAULT_REDDIT_FRONTEND_BASE_URL);
-    }
-
-    if (!service || !frontendBaseUrl) return null;
-
-    const frontend = new URL(frontendBaseUrl);
-    if (frontend.hostname.toLowerCase() === host) return null;
-
-    url.protocol = frontend.protocol;
-    url.hostname = frontend.hostname;
-    url.port = frontend.port;
-    url.username = '';
-    url.password = '';
-
-    const redirectedUrl = url.toString();
-    if (redirectedUrl === urlString) return null;
-
-    return {
-      redirectedUrl,
-      info: {
-        service,
-        originalHost: host,
-        frontendHost: frontend.hostname.toLowerCase(),
-      },
-    };
+  function applyPrivacyRedirect() {
+    return null; // Ignore all saved third-party viewer preferences.
   }
 
   function isEncryptedRedirect(input) {
@@ -436,7 +398,7 @@
     // userinfo, explicit default ports, or other untouched URL spelling.
     const cleanedString = removedQueryParameters.length > 0 || googleLocalFragmentRemoved
       ? url.toString() : currentURL;
-    const privacyRedirect = applyPrivacyRedirect(cleanedString, options.privacyRedirectSettings || {});
+    const privacyRedirect = null; // Third-party privacy viewers are retired.
     const finalString = privacyRedirect ? privacyRedirect.redirectedUrl : cleanedString;
     const rawRulesApplied = currentURL !== trimmed && removedQueryParameters.length === 0 ? 1 : 0;
     const fragmentRulesApplied = googleLocalFragmentRemoved ? 1 : 0;
@@ -470,7 +432,7 @@
   }
 
   async function loadEngine(options = {}) {
-    const manifestUrl = options.manifestUrl || '/urlstrip/rules/manifest.json';
+    const manifestUrl = options.manifestUrl || '/urlstrip/rules/v2/stable/manifest.json';
     const fetchImpl = options.fetch || (typeof fetch !== 'undefined' ? fetch.bind(globalThis) : null);
     if (!fetchImpl) throw new Error('fetch is not available');
 
@@ -479,6 +441,7 @@
       return r.json();
     });
 
+    if (manifest.schemaVersion !== 2 || manifest.channel !== 'stable') throw new Error('Expected v2 Stable rules');
     const base = new URL(manifestUrl, typeof location !== 'undefined' ? location.href : 'https://www.tacitalabs.com/');
     const version = manifest.currentVersion;
     const clearFile = (manifest.files || []).find((file) => file.kind === 'clearurls');
@@ -498,18 +461,34 @@
     const clearUrl = fileUrl(clearFile) || new URL(`${version}/data.min.json`, base).toString();
     const supplementaryUrl = fileUrl(supplementaryFile) || new URL(`${version}/urlstrip-supplementary.json`, base).toString();
 
+    async function verifiedRules(url, file) {
+      if (!file || !/^[a-f0-9]{64}$/.test(file.sha256)) throw new Error('Missing rule file hash');
+      const response = await fetchImpl(url);
+      if (!response.ok) throw new Error(`Could not load URLStrip rules: ${response.status}`);
+      const bytes = await response.arrayBuffer();
+      const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+      const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+      if (hash !== file.sha256 || bytes.byteLength !== file.bytes) throw new Error('Rule file integrity check failed');
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
     const [clearURLsData, supplementaryData] = await Promise.all([
-      fetchImpl(clearUrl).then((r) => {
-        if (!r.ok) throw new Error(`Could not load ClearURLs rules: ${r.status}`);
-        return r.json();
-      }),
-      fetchImpl(supplementaryUrl).then((r) => {
-        if (!r.ok) throw new Error(`Could not load URLStrip supplementary rules: ${r.status}`);
-        return r.json();
-      }),
+      verifiedRules(clearUrl, clearFile), verifiedRules(supplementaryUrl, supplementaryFile),
     ]);
 
-    const engine = createEngine(clearURLsData, supplementaryData);
+    function supportedProviders(doc) {
+      if (!Array.isArray(doc.rules)) throw new Error('Unsupported v2 rule document');
+      return { providers: Object.fromEntries(doc.rules.map(rule => {
+        const supported = ['provider.regex.v1', 'query.raw.v1', 'authority.strict.v1'];
+        if (rule.type !== 'provider' || !Array.isArray(rule.requires) ||
+            rule.requires.some(capability => !supported.includes(capability)) ||
+            !Array.isArray(rule.dependsOn) || rule.dependsOn.length) {
+          throw new Error('Unsupported rule capability');
+        }
+        return [rule.id, { ...rule.match, ...rule.action }];
+      })) };
+    }
+    const engine = createEngine(supportedProviders(clearURLsData), supportedProviders(supplementaryData));
+    if (!engine.providers.length || engine.skippedProviders.length) throw new Error('Unsupported rule provider');
     engine.manifest = manifest;
     engine.ruleUrls = { clearUrl, supplementaryUrl };
     return engine;

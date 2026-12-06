@@ -3,10 +3,10 @@ title: "Clean a URL Online - Tacita Labs"
 description: "Paste a URL and remove known tracking parameters locally in your browser. The URL you paste is not uploaded, logged, or sent to Tacita Labs."
 url: "/clean-url.html"
 styles:
-  - "/urlstrip/tool.css?v=20260524.3"
+  - "/urlstrip/tool.css?v=20261205.1"
 scripts:
-  - "/urlstrip/cleaner.js?v=20260524.3"
-  - "/urlstrip/tool.js?v=20260524.3"
+  - "/urlstrip/cleaner.js?v=20261205.1"
+  - "/urlstrip/tool.js?v=20261205.1"
 ---
 
 {{< eyebrow >}}URLStrip Web Tool{{< /eyebrow >}}
@@ -30,7 +30,7 @@ This page loads URLStrip's public rule files and applies them with JavaScript in
 
 ## What this removes
 
-The web tool uses the same public URLStrip rule bundle published for the desktop apps. It can remove common campaign tags, click identifiers, affiliate parameters, email marketing parameters, social tracking parameters, and supported redirect wrappers.
+The web tool loads the public v2 Stable cleaning rules, not Beta rules, and checks rule-file hashes before use. It applies supported ClearURLs-compatible and supplementary rules in JavaScript. Sharing a rule feed does not mean identical behavior or feature support across web and native apps. It can remove common campaign tags, click identifiers, affiliate parameters, email marketing parameters, social tracking parameters, and supported redirect wrappers.
 
 It intentionally keeps parameters that appear necessary for the page to work. Not every query parameter is tracking.
 

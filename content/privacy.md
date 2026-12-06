@@ -11,7 +11,7 @@ features make limited network requests, as described below. We do not require
 accounts, and we do not collect your browsing history or cleaned-link history.
 This page covers URLStrip and this website.
 
-*Last updated: October 22, 2026*
+*Last updated: December 5, 2026*
 
 {{% card %}}
 ## Infobreaker
@@ -65,8 +65,8 @@ limited requests for public link or post information:
   before requesting the final non-shortener destination. It then validates and
   cleans that destination locally. Insecure, malformed, looping, local, and
   private-network destinations are rejected.
-- When you share a public X/Twitter or Reddit post, URLStrip may load limited
-  public post context so the share includes useful text or a title. For an
+- Older versions with public-post context support may load limited
+  public X/Twitter or Reddit post context so the share includes useful text or a title. This is not a current 1.5.3 sharing feature. For an
   X/Twitter post, URLStrip tries Twitter's oEmbed service first, followed by
   bounded fallbacks to FxTwitter and XCancel. If the content is private,
   challenged, missing, malformed, or otherwise unavailable, URLStrip falls
@@ -83,13 +83,16 @@ destination unless you later choose to open it.
 {{% /card %}}
 {{% card %}}
 
-## Optional privacy redirects
+## Retired privacy redirects and older versions
 
-URLStrip can optionally rewrite supported public X/Twitter links to a selected
-Nitter-compatible service or to TwitterViewer, and Reddit links to a
-Redlib-compatible privacy frontend. These redirects are opt-in and are off by
-default. The signed Privacy Services catalog provides reviewed service facts
-and availability states; installing a catalog update never enables a redirect.
+URLStrip 1.5.3 retires third-party privacy redirects in native and Safari
+workflows. The web cleaner also no longer offers these redirects. Normal
+tracking-parameter cleaning and supported offline wrapper removal remain available.
+
+Older versions may still offer opt-in X/Twitter redirects to Nitter-compatible
+services or TwitterViewer, and Reddit redirects to Redlib-compatible frontends.
+Their signed Privacy Services catalog supplies service facts and availability
+states; installing a catalog update does not enable a redirect.
 
 These frontends are independent third-party services, not Tacita Labs services.
 If you enable and open one of these rewritten links, the chosen frontend
@@ -105,7 +108,8 @@ policy before you choose it.
 ## Update checks
 
 Versions with visible update awareness check fixed Tacita Labs metadata URLs
-for app, rule, and signed Privacy Services catalog updates at launch and when
+for app and rule updates (and, in older versions supporting it, signed Privacy
+Services catalog updates) at launch and when
 returning to the foreground, at most once per update type every 24 hours.
 Automatic checks are on by default and can be turned off in Settings.
 Manual checks remain available. Earlier versions use manual or opt-in checks.
@@ -119,7 +123,7 @@ runs, so URLStrip also checks when the app next opens or returns to the
 foreground. Turning the setting back to Never cancels URLStrip's pending
 background request.
 
-Installing catalog updates remains a separate choice. Rule updates are installed
+In older versions with catalog support, installing catalog updates is a separate choice. Rule updates are installed
 manually or on the cadence you explicitly select. URLStrip verifies signed rule
 manifests, file hashes, and catalog hashes and signatures before using downloaded
 content. Invalid, expired, interrupted, or older rule packages do not replace the
@@ -181,7 +185,7 @@ device and return the cleaned result to you. Tacita Labs does not
 receive your Safari browsing history from these extensions.
 
 The Share Extension uses the same Instagram, Threads, and Reddit
-network-resolution policy, public-post context policy, and user-controlled
+network-resolution policy and user-controlled
 automatic-resolution setting described above.
 
 {{% /card %}}

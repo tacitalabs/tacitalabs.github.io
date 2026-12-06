@@ -37,7 +37,7 @@ function test(name, fn) {
 }
 
 // v2 Beta feed-only policy proof with the existing shipped cleaner implementation.
-// This does not change the production browser's v1 feed selection.
+// Production now defaults to v2 Stable; Beta remains test-only.
 for (const channel of ['stable','beta']) test(`v2 ${channel} global attribution IDs preserve functional state and raw query bytes`, () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, `static/urlstrip/rules/v2/${channel}/manifest.json`)));
   const dir = path.join(root, `static/urlstrip/rules/v2/${channel}`, manifest.currentVersion);
@@ -598,17 +598,12 @@ test('retired X/Twitter privacy settings are ignored while tracker stripping rem
   assert.equal(result.privacyRedirect, null);
 });
 
-test('Reddit privacy rewrite uses Redlib and skips redd.it shortlinks', () => {
+test('retired Reddit settings preserve canonical hosts and shortlinks', () => {
   const result = cleanWithPrivacyRewrites('https://old.reddit.com/r/privacy/comments/abc/example/?context=3', {
     redditRedirectEnabled: true,
   });
-  assert.equal(result.status, 'cleaned');
-  assert.equal(result.cleanedUrl, 'https://redlib.catsarch.com/r/privacy/comments/abc/example/?context=3');
-  assert.deepEqual(result.privacyRedirect, {
-    service: 'reddit',
-    originalHost: 'old.reddit.com',
-    frontendHost: 'redlib.catsarch.com',
-  });
+  assert.equal(result.status, 'unchanged');
+  assert.equal(result.originalUrl, 'https://old.reddit.com/r/privacy/comments/abc/example/?context=3');
 
   const shortlink = cleanWithPrivacyRewrites('https://redd.it/abc123', {
     redditRedirectEnabled: true,

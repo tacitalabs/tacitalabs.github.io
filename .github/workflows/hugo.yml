@@ -54,7 +54,9 @@ jobs:
         run: node tests/urlstrip-rule-feed.test.js
 
       - name: Run URLStrip web cleaner tests
-        run: node tests/urlstrip-web-cleaner.test.js
+        run: |
+          node tests/urlstrip-web-cleaner.test.js
+          node tests/urlstrip-production-loader.test.js
 
       - name: Build with Hugo
         env:
