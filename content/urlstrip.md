@@ -96,16 +96,6 @@ what triggered the warning. An optional neutralize setting can make risky
 commands inert before paste, but it is off by default.
 {{% /card %}}
 
-{{% card %}}
-**Privacy-friendly viewers for desktop**
-
-For supported public X/Twitter links, choose Off, a compatible
-Nitter service from the signed Privacy Services catalog, or experimental
-TwitterViewer. The choice is explicit and defaults to Off. URLStrip fails
-closed when the selected service is unavailable or the link shape is
-unsupported. It never silently switches to another service.
-{{% /card %}}
-
 {{< eyebrow >}}How it works{{< /eyebrow >}}
 
 ## Simple on purpose. {#how}
@@ -150,7 +140,7 @@ Want to try it without installing anything? Use the [browser-based URL cleaner](
 
 ## Free to download and use. {#downloads}
 
-URLStrip for iOS and iPadOS is available on the App Store. The TestFlight beta remains available for people who want the newest builds before they reach the public release. Current desktop releases are available here and mirrored in the [public URLStrip release repository](https://github.com/tacitalabs/urlstrip/releases), with published SHA-256 hashes so people can verify the integrity of what they've downloaded.
+URLStrip for iOS and iPadOS is available on the App Store. The TestFlight beta remains available for people who want the newest builds before they reach the public release. Current desktop releases are available on the [download page](/download.html#urlstrip---free-to-download-and-use) and mirrored in the [public URLStrip release repository](https://github.com/tacitalabs/urlstrip/releases), with published SHA-256 hashes so people can verify the integrity of what they've downloaded.
 
 {{% card %}}
 **iOS / iPadOS - App Store**
@@ -165,35 +155,25 @@ Get the public URLStrip release from the App Store. TestFlight stays open for be
 {{% card %}}
 **macOS - Universal (Apple Silicon + Intel)**
 
-[Download URLStrip 1.4.0 (Build 30) for macOS](/urlstrip/releases/1.4.0-build30/URLStrip-1.4.0-Build30-macOS-universal.dmg)
+{{< button href="/download.html#macos---universal-apple-silicon--intel" style="primary" >}}Download URLStrip for macOS{{< /button >}}
 
-SHA-256: `5b7831c06d04a02a1a02729e8f90b9f3e081a8b4898df1fcf2e5a6b73ac0113b`
-
-Verify: `shasum -a 256 URLStrip-1.4.0-Build30-macOS-universal.dmg`
-
-Developer ID signed, Apple notarized, and stapled. Build 30 cleans supported
-URLs inside multi-line clipboard text while preserving the surrounding content,
-and adds signed rule-feed verification plus visible update status. Includes
-Command Guard and an optional macOS command-line tool. [Read the Build 30
-release notes](/urlstrip/releases/1.4.0.html).
+Developer ID signed, Apple notarized, and stapled. Includes local URL cleaning,
+Command Guard, and an optional command-line tool. The download page has the
+current release, installation details, and SHA-256 checksum.
 {{% /card %}}
 
 {{% card %}}
 **Windows - x64**
 
-[Download URLStrip 1.4.0 (Build 30) for Windows](/urlstrip/releases/1.4.0-build30/URLStrip-1.4.0-Build30-windows-x64-setup.exe)
+{{< button href="/download.html#windows---x64" style="primary" >}}Download URLStrip for Windows{{< /button >}}
 
-SHA-256: `77ac47e1f61a6b33d780b2a4f695fa99108be3759c72b5ca5bbeac77493a3182`
-
-Verify: `certutil -hashfile URLStrip-1.4.0-Build30-windows-x64-setup.exe sha256`
-
-Azure Trusted Signing verified. Build 30 adds generalized clipboard text
-cleaning, signed rule-feed verification, and visible update status while
-preserving strict, fail-closed network resolution and privacy redirects.
+Signed with Azure Trusted Signing. Includes local URL cleaning and Command
+Guard. The download page has the current release, installation details, and
+SHA-256 checksum.
 {{% /card %}}
----
 
-Checksums: [URLStrip 1.4.0 Build 30 SHA256SUMS](/urlstrip/releases/1.4.0-build30/SHA256SUMS)
+Cleaned links stay on their original sites. URLStrip no longer offers
+third-party X/Twitter or Reddit viewer redirects.
 
 {{< eyebrow >}}Screenshots{{< /eyebrow >}}
 
@@ -230,7 +210,7 @@ max-height="650px" >}}
 
 {{< carousel-slide src="/assets/ios-appstore-settings.png"
 alt="URLStrip iPhone settings screen"
-caption="Settings give users control over URL safety checks, privacy redirects, and rule behavior."
+caption="Settings give users control over URL safety checks and rule behavior."
 max-height="650px" >}}
 {{< /carousel >}}
 
@@ -243,9 +223,8 @@ max-height="650px" >}}
 **Does URLStrip send my links anywhere?**
 
 Normal URL cleaning stays on your device. If you explicitly use a
-privacy-friendly viewer or network-resolution feature, URLStrip contacts that
-selected service. Static update checks contact Tacita Labs but do not include
-the URL being cleaned.
+network-resolution feature, URLStrip contacts the destination service. Static
+update checks contact Tacita Labs but do not include the URL being cleaned.
 
 {{% /split-card %}}
 {{% split-card %}}
