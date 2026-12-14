@@ -29,12 +29,12 @@ reports: [infobreaker@tacitalabs.com](mailto:infobreaker@tacitalabs.com).
 
 ## URLStrip - free to download and use.
 
-The current synchronized desktop release is URLStrip 1.5.3 Build 33 for macOS
+The current synchronized desktop release is URLStrip 1.5.4 Build 34 for macOS
 and Windows.
 
-Build 33 removes third-party X/Twitter and Reddit viewer redirects. Cleaned
-links stay on their original sites. Normal tracker cleaning and offline
-wrapper removal remain available.
+Build 34 warns when a Reddit share link hides its destination, even if URLStrip
+removed visible tracking parameters. URLStrip does not contact Reddit to expand
+these links. If you choose to open one, clean the destination URL before sharing.
 
 URLStrip for iOS and iPadOS is available on the App Store. TestFlight
 remains available for people who want the newest beta builds. Desktop releases
@@ -61,15 +61,15 @@ Native macOS desktop build for Apple Silicon and Intel Macs. Includes URL
 cleaning, local Command Guard warnings for risky terminal commands copied to
 the clipboard, and an optional command-line tool.
 
-[Download URLStrip 1.5.3 (Build 33) for macOS](/urlstrip/releases/1.5.3-build33/URLStrip-1.5.3-Build33-macOS-universal.dmg)
+[Download URLStrip 1.5.4 (Build 34) for macOS](/urlstrip/releases/1.5.4-build34/URLStrip-1.5.4-Build34-macOS-universal.dmg)
 
-SHA-256: `f82b1552c61e49ea87dcc735421af2cfcd590c9031c9bd5aee09ec1b21d290a2`
+SHA-256: `c1fac6a54b3343e506974615b351624cf4a93e81422642e1e8c884ec96f1df12`
 
-Verify: `shasum -a 256 URLStrip-1.5.3-Build33-macOS-universal.dmg`
+Verify: `shasum -a 256 URLStrip-1.5.4-Build34-macOS-universal.dmg`
 
 Developer ID signed, Apple notarized, and stapled. Includes an optional macOS
 command-line tool. Install it from **Advanced Settings** in the app, then run
-`urlstrip --help`. [Read the Build 33 release notes](/urlstrip/releases/1.5.3.html).
+`urlstrip --help`. [Read the Build 34 release notes](/urlstrip/releases/1.5.4.html).
 
 {{% /card %}}
 {{% card %}}
@@ -78,11 +78,11 @@ command-line tool. Install it from **Advanced Settings** in the app, then run
 
 Windows desktop release with the same local-cleaning model.
 
-[Download URLStrip 1.5.3 (Build 33) for Windows](/urlstrip/releases/1.5.3-build33/URLStrip-1.5.3-Build33-windows-x64-setup.exe)
+[Download URLStrip 1.5.4 (Build 34) for Windows](/urlstrip/releases/1.5.4-build34/URLStrip-1.5.4-Build34-windows-x64-setup.exe)
 
-SHA-256: `8a73316779eacd774859d0d912903a8d256efa7e43529d1e984a20a268b6e05c`
+SHA-256: `f2702b58b803383d3dd4d7289d734d5dd94e19c026f2f8ded6f22b545f6a831c`
 
-Verify: `certutil -hashfile URLStrip-1.5.3-Build33-windows-x64-setup.exe sha256`
+Verify: `certutil -hashfile URLStrip-1.5.4-Build34-windows-x64-setup.exe sha256`
 
 Command Guard watches copied shell, PowerShell, and command-line snippets for
 risky patterns such as remote download-and-execute chains, encoded payloads,
@@ -115,4 +115,4 @@ Want to try URLStrip before installing? Use the [browser-based URL cleaner](/cle
 Beta testing URLStrip? See the [tester guide](/beta-testing.html) for
 what to try and what to report.
 
-Checksums: [URLStrip 1.5.3 Build 33 SHA256SUMS](/urlstrip/releases/1.5.3-build33/SHA256SUMS)
+Checksums: [URLStrip 1.5.4 Build 34 SHA256SUMS](/urlstrip/releases/1.5.4-build34/SHA256SUMS)
