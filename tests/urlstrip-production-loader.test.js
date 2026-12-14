@@ -47,6 +47,16 @@ if (!globalThis.crypto) globalThis.crypto = require('node:crypto').webcrypto;
   elements.get('[data-urlstrip-tool] #urlstrip-input').value='https://example.com/?utm_source=x&keep=1';
   elements.get('[data-urlstrip-clean]').click();
   assert.equal(elements.get('#urlstrip-output').value,'https://example.com/?keep=1');
+  for (const path of ['/s/Synthetic', '/r/Example/s/Synthetic/']) {
+    const url = 'https://www.reddit.com' + path;
+    for (const suffix of ['', '?utm_source=synthetic']) {
+      elements.get('[data-urlstrip-tool] #urlstrip-input').value = url + suffix;
+      elements.get('[data-urlstrip-clean]').click();
+      assert.equal(elements.get('[data-result-label]').textContent, 'Unresolved Reddit share link');
+      assert.equal(elements.get('#urlstrip-output').value, url);
+      assert.ok(!elements.get('[data-urlstrip-result]').className.includes('is-cleaned'));
+    }
+  }
   const markup=fs.readFileSync(path.resolve(__dirname,'../layouts/shortcodes/urlstrip-tool.html'),'utf8');
   assert.ok(!markup.includes('data-privacy-rewrite'));
   console.log('ok - production Stable loading, integrity rejection, retired settings and real UI initialization');

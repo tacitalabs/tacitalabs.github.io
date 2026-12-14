@@ -134,7 +134,19 @@
     try {
       const result = window.URLStripWeb.cleanUrl(engine, value);
       if (result.status === 'invalid') showInvalid(result);
-      else if (result.status === 'unchanged') showUnchanged(result);
+      else if (result.status === 'unresolved') {
+        resultPanel.hidden = false;
+        resultPanel.className = 'tool-result is-unresolved';
+        resultUrlWrap.hidden = false;
+        resultLabel.textContent = 'Unresolved Reddit share link';
+        output.value = lastCleanedUrl = result.cleanedUrl;
+        resultDetails.replaceChildren();
+        appendText(resultDetails, 'p', result.message);
+        if (result.removedQueryParameters.length) {
+          appendText(resultDetails, 'p', 'Removed from the wrapper only:');
+          appendPills(resultDetails, result.removedQueryParameters);
+        }
+      } else if (result.status === 'unchanged') showUnchanged(result);
       else showCleaned(result);
     } catch (error) {
       showError(error && error.message ? error.message : 'Unexpected cleaning error.');
@@ -161,12 +173,12 @@
     try {
       await navigator.clipboard.writeText(lastCleanedUrl);
       copyButton.textContent = 'Copied';
-      setTimeout(() => { copyButton.textContent = 'Copy Clean URL'; }, 1400);
+      setTimeout(() => { copyButton.textContent = 'Copy URL'; }, 1400);
     } catch (_) {
       output.focus();
       output.select();
       copyButton.textContent = 'Select and copy';
-      setTimeout(() => { copyButton.textContent = 'Copy Clean URL'; }, 1800);
+      setTimeout(() => { copyButton.textContent = 'Copy URL'; }, 1800);
     }
   });
 

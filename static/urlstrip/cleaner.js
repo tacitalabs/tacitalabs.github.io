@@ -417,6 +417,12 @@
     };
   }
 
+  function isUnresolvedRedditShare(value) {
+      if (!value || /[\s\\]/.test(value)) return false;
+      const match = value.match(/^https:\/\/(?:www\.)?reddit\.com(\/[^?#]*)(?:[?#].*)?$/i);
+      return Boolean(match && /^\/(?:r\/[A-Za-z0-9_]{1,32}\/)?s\/[A-Za-z0-9_-]{1,64}\/?$/.test(match[1]));
+  }
+
   function cleanUrl(engine, input, options = {}) {
     if (!engine || !Array.isArray(engine.providers)) throw new Error('URLStrip rules engine is not loaded');
     const parsed = parseInput(input);
@@ -427,6 +433,11 @@
         classification: 'encrypted_redirect', message: 'Open this result, then clean the destination URL.' };
     }
     const result = performClean(engine, parsed.trimmed, 0, options);
+    if (isUnresolvedRedditShare(result?.cleanedUrl || parsed.trimmed)) {
+      return { originalUrl: parsed.trimmed, cleanedUrl: parsed.trimmed, removedQueryParameters: [],
+        ...result, status: 'unresolved', classification: 'reddit_share',
+        message: 'Unresolved Reddit share link. The destination is hidden. Open the link yourself, then clean the destination URL.' };
+    }
     if (!result) return { status: 'unchanged', originalUrl: parsed.trimmed };
     return result;
   }

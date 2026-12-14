@@ -36,6 +36,47 @@ function test(name, fn) {
   }
 }
 
+for (const channel of ['stable','beta']) test('Reddit offline handling: ' + channel, () => {
+  const base = path.join(root, 'static/urlstrip/rules/v2', channel);
+  const version = JSON.parse(fs.readFileSync(path.join(base, 'manifest.json'))).currentVersion;
+  const project = file => ({providers:Object.fromEntries(
+    JSON.parse(fs.readFileSync(path.join(base, version, file))).rules.map(r => [r.id, {...r.match,...r.action}])
+  )});
+  const engine = URLStrip.createEngine(project('data.min.json'), project('urlstrip-supplementary.json'));
+  const run = url => URLStrip.cleanUrl(engine, url);
+  const state = 'context=3&sort=top&t=week&q=raw%2f+a&after=t3_A&before=t3_B&limit=5&correlator=keep#part%2f';
+  const trackers = 'correlation_id=X&share_id=X&ref=X&ref_source=X&ref_campaign=X&rdt_cid=X&utm_source=X';
+  for (const path of ['/r/Synthetic/comments/abc/title/', '/r/Synthetic/comments/abc/title/def/']) {
+    const url = 'https://www.reddit.com' + path + '?';
+    assert.equal(run(url + trackers + '&' + state).cleanedUrl, url + state);
+    assert.equal(run(url + state).status, 'unchanged');
+  }
+  for (const url of ["https://reddit.com/s/Synthetic_1","HTTPS://WWW.REDDIT.COM/r/Example_1/s/Synthetic-2/"]) {
+    assert.equal(run(url).status,'unresolved');
+    const result = run(url + '?' + trackers + '&' + state);
+    assert.equal(result.status,'unresolved');
+    assert.equal(result.cleanedUrl,new URL(url).href + '?' + state);
+    assert.match(result.message,/Unresolved Reddit/);
+  }
+  for (const url of [
+  "https://reddit.com.evil.test/s/X",
+  "https://user@reddit.com/s/X",
+  "https://reddit.com:443/s/X",
+  "https://old.reddit.com/s/X",
+  "https://reddit.com/s/",
+  "https://reddit.com/s/X/y",
+  "https://reddit.com/r//s/X",
+  "https://reddit.com/r/A%2Fb/s/X",
+  "https://reddit.com/s/a%2fb",
+  "http://reddit.com/s/X",
+  "https://reddit.com/s/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "https://reddit.com/r/example/comments/abc/title/",
+  "https://reddit.com/search?q=/s/X"
+]) {
+    assert.notEqual(run(url).status,'unresolved',url);
+  }
+});
+
 // v2 Beta feed-only policy proof with the existing shipped cleaner implementation.
 // Production now defaults to v2 Stable; Beta remains test-only.
 for (const channel of ['stable','beta']) test(`v2 ${channel} global attribution IDs preserve functional state and raw query bytes`, () => {
