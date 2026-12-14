@@ -6,7 +6,7 @@ const trust = JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/rule-feed
 const root = path.join(__dirname,'../static/urlstrip/rules');
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 for (const channel of ['stable','beta']) {
- const version = channel === 'beta' ? '2026.12.04.2' : '2026.11.18.2';
+ const version = channel === 'beta' ? '2026.12.14.1' : '2026.11.18.2';
  const dir=path.join(root,'v2',channel), immutable=path.join(dir,version);
  const raw=fs.readFileSync(path.join(dir,'manifest.json')), sigraw=fs.readFileSync(path.join(dir,'manifest.sig'));
  assert.deepEqual(raw,fs.readFileSync(path.join(immutable,'manifest.json')));
@@ -23,12 +23,12 @@ for (const channel of ['stable','beta']) {
   assert.equal(file.url,`https://www.tacitalabs.com/urlstrip/rules/v2/${channel}/${version}/${file.path}`);
   const bytes=fs.readFileSync(path.join(immutable,file.path));assert.equal(bytes.length,file.bytes);assert.equal(sha(bytes),file.sha256);
   const doc=JSON.parse(bytes), baseline=JSON.parse(fs.readFileSync(path.join(root,'2026.10.29.1',file.path))).providers;
-  const additions = file.kind === 'urlstrip-supplementary' ? ['globalAttributionIDs','instagramStorySharingMetadata',...(channel === 'beta' ? ['ebayItemAttribution','ebayItemReportedMetadata'] : [])] : [];
+  const additions = file.kind === 'urlstrip-supplementary' ? ['globalAttributionIDs','instagramStorySharingMetadata',...(channel === 'beta' ? ['ebayItemAttribution','ebayItemReportedMetadata','okayamaProductKlaviyo'] : [])] : [];
   assert.equal(doc.schemaVersion,2);assert.equal(doc.rules.length,Object.keys(baseline).length + additions.length);
   assert(!bytes.toString().toLowerCase().includes('rockchasing'));
   assert.deepEqual(doc.rules.map(r=>r.id).sort(),[...Object.keys(baseline),...additions].sort());
   for(const rule of doc.rules) {
-   const old=rule.id === 'ebayItemReportedMetadata' ? {urlPattern:'^https://(?:www\\.)?ebay\\.com/itm/[0-9]+(?:\\?|$)',rules:['plmtId','mesgId','mkpid','emsid','ch','euid','bu','trkId','cnvId','cnvCtxId','osub','crd','segname','recoId','recoPos']} : rule.id === 'ebayItemAttribution' ? {urlPattern:'^https://(?:www\\.)?ebay\\.com/itm/[0-9]+(?:\\?|$)',rules:['mkevt','mkcid']} : rule.id === "instagramStorySharingMetadata" ? {"urlPattern":"^https:\\/\\/(?:www\\.)?instagram\\.com\\/stories\\/[A-Za-z0-9._]+\\/[0-9]+\\/?\\?","completeProvider":false,"rules":["hvrq"],"rawRules":[],"referralMarketing":[],"exceptions":["^https:\\/\\/(?:www\\.)?instagram\\.com\\/stories\\/highlights\\/"],"redirections":[],"forceRedirection":false} : rule.id === 'globalAttributionIDs' ? {urlPattern:'.*',rules:['campaign_id','ad_id']} : baseline[rule.id]; assert.equal(rule.type,'provider');assert.deepEqual(rule.dependsOn,[]);
+   const old=rule.id === 'okayamaProductKlaviyo' ? {"urlPattern":"^https://www\\.okayamadenim\\.com/products/[a-zA-Z0-9_-]+/?(?:\\?|$)","completeProvider":false,"rules":["_kx"],"rawRules":[],"referralMarketing":[],"exceptions":[],"redirections":[],"forceRedirection":false} : rule.id === 'ebayItemReportedMetadata' ? {urlPattern:'^https://(?:www\\.)?ebay\\.com/itm/[0-9]+(?:\\?|$)',rules:['plmtId','mesgId','mkpid','emsid','ch','euid','bu','trkId','cnvId','cnvCtxId','osub','crd','segname','recoId','recoPos']} : rule.id === 'ebayItemAttribution' ? {urlPattern:'^https://(?:www\\.)?ebay\\.com/itm/[0-9]+(?:\\?|$)',rules:['mkevt','mkcid']} : rule.id === "instagramStorySharingMetadata" ? {"urlPattern":"^https:\\/\\/(?:www\\.)?instagram\\.com\\/stories\\/[A-Za-z0-9._]+\\/[0-9]+\\/?\\?","completeProvider":false,"rules":["hvrq"],"rawRules":[],"referralMarketing":[],"exceptions":["^https:\\/\\/(?:www\\.)?instagram\\.com\\/stories\\/highlights\\/"],"redirections":[],"forceRedirection":false} : rule.id === 'globalAttributionIDs' ? {urlPattern:'.*',rules:['campaign_id','ad_id']} : baseline[rule.id]; assert.equal(rule.type,'provider');assert.deepEqual(rule.dependsOn,[]);
    assert.deepEqual(rule.requires,['provider.regex.v1','query.raw.v1','authority.strict.v1']);
    assert.deepEqual(rule.match,{urlPattern:old.urlPattern,exceptions:old.exceptions||[]});
    for(const field of ['rules','rawRules','referralMarketing','redirections']) assert.deepEqual(rule.action[field],old[field]||[]);
@@ -63,4 +63,14 @@ for (const channel of ['stable','beta']) {
  assert.deepEqual(next.rules.slice(0,-1),previous.rules);
  assert.equal(next.rules.at(-1).id,"instagramStorySharingMetadata");
  assert.deepEqual(fs.readFileSync(root+"/v2/beta/2026.11.18.2/data.min.json"),fs.readFileSync(root+"/v2/beta/2026.11.17.1/data.min.json"));
+}
+
+{
+ const prior = root + '/v2/beta/2026.12.04.2/';
+ const current = root + '/v2/beta/2026.12.14.1/';
+ const read = dir => JSON.parse(fs.readFileSync(dir+'urlstrip-supplementary.json'));
+ const next = read(current);
+ assert.equal(next.rules.pop().id, 'okayamaProductKlaviyo');
+ assert.deepEqual(next, read(prior));
+ assert.deepEqual(fs.readFileSync(current+'data.min.json'), fs.readFileSync(prior+'data.min.json'));
 }

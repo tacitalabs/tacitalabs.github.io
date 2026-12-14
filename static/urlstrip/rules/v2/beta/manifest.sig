@@ -1,1 +1,1 @@
-{"algorithm":"Ed25519","keyID":"urlstrip-rule-feed-2026-10","signature":"Qqs0BhQ0zRabwHPeH5JdGtMC12b1hmYkz2Yl6jyW1PA43Wvyuqzf1My5J9ZbL2Kw0qPI8FnXcLDwjrQuDHHXCg=="}
+{"algorithm":"Ed25519","keyID":"urlstrip-rule-feed-2026-10","signature":"vu1UlQ5x9IZMDELZlVuxOQmJKJuX/35IP7ZUeZozh+8djLBVO+n34er2tUgOhOmFU+77VBjoUsj7yCFoRYY+Cw=="}

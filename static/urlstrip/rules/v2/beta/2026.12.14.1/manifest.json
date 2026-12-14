@@ -1,0 +1,28 @@
+{
+  "product": "URLStrip",
+  "kind": "rules",
+  "schemaVersion": 2,
+  "channel": "beta",
+  "currentVersion": "2026.12.14.1",
+  "publishedAt": "2026-12-14T18:02:47.368Z",
+  "files": [
+    {
+      "kind": "clearurls",
+      "path": "data.min.json",
+      "url": "https://www.tacitalabs.com/urlstrip/rules/v2/beta/2026.12.14.1/data.min.json",
+      "sha256": "5edecb154aa023560c78a580e71014cc5631f2bc66efa1440cdf750aa21a07a3",
+      "bytes": 137744
+    },
+    {
+      "kind": "urlstrip-supplementary",
+      "path": "urlstrip-supplementary.json",
+      "url": "https://www.tacitalabs.com/urlstrip/rules/v2/beta/2026.12.14.1/urlstrip-supplementary.json",
+      "sha256": "162895107e8d19f0d2af56ab08d71d27eec235e4dea2be96507368b130962dad",
+      "bytes": 46404
+    }
+  ],
+  "notes": [
+    "Remove Klaviyo _kx on HTTPS product links at www.okayamadenim.com. Preserve variant selection and unrelated query state.",
+    "V2-capable clients only. Stable and legacy v1 feeds unchanged. No app release."
+  ]
+}

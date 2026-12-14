@@ -1,0 +1,35 @@
+{
+  "positives": [
+    {
+      "input": "https://www.okayamadenim.com/products/synthetic-denim?_kx=synthetic%2B1%3D",
+      "expected": "https://www.okayamadenim.com/products/synthetic-denim",
+      "removed": [
+        "_kx"
+      ]
+    },
+    {
+      "input": "https://www.okayamadenim.com/products/synthetic-denim-two?variant=42&_kx=synthetic&keep=%2f%7E&bare&literal=a+b&_kx=sample&keep=2&_kxx=x#size",
+      "expected": "https://www.okayamadenim.com/products/synthetic-denim-two?variant=42&keep=%2f%7E&bare&literal=a+b&keep=2&_kxx=x#size",
+      "removed": [
+        "_kx",
+        "_kx"
+      ]
+    }
+  ],
+  "negatives": [
+    "https://okayamadenim.com/products/synthetic?_kx=sample",
+    "https://sub.www.okayamadenim.com/products/synthetic?_kx=sample",
+    "https://www.okayamadenim.com.example/products/synthetic?_kx=sample",
+    "https://www.okayamadenim.com@evil.example/products/synthetic?_kx=sample",
+    "https://user@www.okayamadenim.com/products/synthetic?_kx=sample",
+    "https://@www.okayamadenim.com/products/synthetic?_kx=sample",
+    "https://www.okayamadenim.com:443/products/synthetic?_kx=sample",
+    "https://www.okayamadenim.com:8443/products/synthetic?_kx=sample",
+    "https://example.org/products/synthetic?_kx=sample",
+    "http://www.okayamadenim.com/products/synthetic-denim?_kx=sample",
+    "https://www.okayamadenim.com/collections/synthetic-denim?_kx=sample",
+    "https://www.okayamadenim.com/products/synthetic-denim/extra?_kx=sample",
+    "https://www.okayamadenim.com/products/synthetic-denim?_kx2=sample",
+    "https://www.okayamadenim.com/products/?_kx=sample"
+  ]
+}
