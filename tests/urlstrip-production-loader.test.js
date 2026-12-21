@@ -36,7 +36,7 @@ if (!globalThis.crypto) globalThis.crypto = require('node:crypto').webcrypto;
   await assert.rejects(cleaner.loadEngine({fetch: fetchRules(true)}), /integrity/);
   // Execute the actual production UI: undefined removed-control references must fail here.
   const elements = new Map();
-  function element() { return {value:'',textContent:'',hidden:false,disabled:false,addEventListener(type,fn){this[type]=fn;},replaceChildren(){},appendChild(){},focus(){},select(){}}; }
+  function element() { return {value:'',textContent:'',hidden:false,disabled:false,addEventListener(type,fn){this[type]=fn;},replaceChildren(){this.children=[];},append(...nodes){this.children=nodes;},setAttribute(){},appendChild(){},focus(){},select(){}}; }
   const tool = {querySelector(selector) { if(!elements.has(selector)) elements.set(selector, element()); return elements.get(selector); }};
   let loaded = false;
   const context = {document:{querySelector:()=>tool,createElement:element},window:{URLStripWeb:{...cleaner,loadEngine:async()=>{loaded=true;return engine;}}},navigator:{},setTimeout,clearTimeout};
@@ -57,6 +57,24 @@ if (!globalThis.crypto) globalThis.crypto = require('node:crypto').webcrypto;
       assert.ok(!elements.get('[data-urlstrip-result]').className.includes('is-cleaned'));
     }
   }
+  const input = elements.get('[data-urlstrip-tool] #urlstrip-input');
+  const wrapper = 'https://www.linkedin.com/safety/go?url=https%3A%2F%2Fexample.org%2F%3Futm_source%3Ddemo';
+  const writes = [];
+  context.navigator.clipboard = {writeText: async value => writes.push(value)};
+  input.value = wrapper;
+  elements.get('[data-urlstrip-clean]').click();
+  assert.equal(elements.get('#urlstrip-output').value, wrapper);
+  assert.deepEqual(writes, []);
+  const [preview, direct] = elements.get('[data-result-details]').children;
+  assert.equal(preview.value, 'https://example.org/');
+  await elements.get('[data-urlstrip-copy]').click();
+  await direct.click();
+  await elements.get('[data-urlstrip-copy]').click();
+  assert.deepEqual(writes, [wrapper, preview.value, wrapper]);
+  input.value = 'https://vm.tiktok.com/Synthetic/';
+  elements.get('[data-urlstrip-clean]').click();
+  assert.equal(elements.get('[data-result-label]').textContent, 'Unresolved TikTok short link');
+  assert.equal(elements.get('[data-result-details]').children.length, 0);
   const markup=fs.readFileSync(path.resolve(__dirname,'../layouts/shortcodes/urlstrip-tool.html'),'utf8');
   assert.ok(!markup.includes('data-privacy-rewrite'));
   console.log('ok - production Stable loading, integrity rejection, retired settings and real UI initialization');

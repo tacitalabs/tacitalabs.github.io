@@ -138,7 +138,7 @@
         resultPanel.hidden = false;
         resultPanel.className = 'tool-result is-unresolved';
         resultUrlWrap.hidden = false;
-        resultLabel.textContent = 'Unresolved Reddit share link';
+        resultLabel.textContent = result.classification === 'tiktok_share' ? 'Unresolved TikTok short link' : 'Unresolved Reddit share link';
         output.value = lastCleanedUrl = result.cleanedUrl;
         resultDetails.replaceChildren();
         appendText(resultDetails, 'p', result.message);
@@ -148,6 +148,30 @@
         }
       } else if (result.status === 'unchanged') showUnchanged(result);
       else showCleaned(result);
+      if (result.classification === 'linkedin_safety') {
+        resultLabel.textContent = 'LinkedIn safety page retained';
+        if (result.directUrl) {
+          const preview = document.createElement('textarea');
+          preview.readOnly = true;
+          preview.className = 'urlstrip-output';
+          preview.setAttribute('aria-label', 'Direct destination (not verified)');
+          preview.value = result.directUrl;
+          const direct = document.createElement('button');
+          direct.type = 'button';
+          direct.className = 'tool-button secondary';
+          direct.textContent = 'Copy Direct URL';
+          direct.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(result.directUrl);
+              direct.textContent = 'Direct URL copied';
+            } catch {
+              preview.select();
+              direct.textContent = 'Select and copy';
+            }
+          });
+          resultDetails.append(preview, direct);
+        }
+      }
     } catch (error) {
       showError(error && error.message ? error.message : 'Unexpected cleaning error.');
     }

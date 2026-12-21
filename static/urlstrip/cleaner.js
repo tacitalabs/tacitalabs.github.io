@@ -287,8 +287,29 @@
     return input.startsWith(prefix) && input.length > prefix.length;
   }
 
+  const linkedInSafety = /^https:\/\/(?:www\.)?linkedin\.com(?=\/)/i;
+  function isLinkedInSafety(value) {
+    return linkedInSafety.test(value) && /^\/safety\/go(?:[?#]|$)/.test(value.replace(linkedInSafety, ''));
+  }
+
+  // One outer key, one decoding pass. Never follow a redirect or change hosts.
+  function directPreview(engine, wrapper) {
+    const match = wrapper.replace(linkedInSafety, '').match(/^\/safety\/go\?url=([^&#;]+)$/);
+    if (!match) return null;
+    try {
+      const target = decodeURIComponent(match[1]);
+      if (!/^https:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}(?:[/?#][!-~]*)?$/.test(target)) return null;
+      if (/[\\\x00-\x1f\x7f]|%(?:25|0a|0d|5c)|(?:https?|javascript|data):/i.test(decodeURIComponent(target.slice(8)))) return null;
+      const host = new URL(target).hostname;
+      if (/(^|\.)(linkedin\.com|lnkd\.in|vm\.tiktok\.com|localhost|local|a\.co|ebay\.io)$/.test(host)
+          || isUnresolvedRedditShare(target)) return null;
+      const cleaned = performClean(engine, target, 0, {})?.cleanedUrl || target;
+      return cleaned.split('?')[0] === target.split('?')[0] ? cleaned : null;
+    } catch { return null; }
+  }
+
   function performClean(engine, trimmed, depth, options = {}) {
-    if (isEncryptedRedirect(trimmed)) return null;
+    if (isLinkedInSafety(trimmed) || isEncryptedRedirect(trimmed)) return null;
     let currentURL = trimmed;
     const matchedRuleIDs = [];
     const matchedCategories = new Set();
@@ -428,11 +449,21 @@
     const parsed = parseInput(input);
     if (parsed.error) return { status: 'invalid', input: parsed.trimmed, reason: parsed.error };
 
+    if (isLinkedInSafety(parsed.trimmed)) {
+      return { status: 'unchanged', originalUrl: parsed.trimmed, classification: 'linkedin_safety',
+        directUrl: directPreview(engine, parsed.trimmed),
+        message: 'Copy URL keeps LinkedIn’s safety page. A direct link skips it. URLStrip has not verified the destination.' };
+    }
     if (isEncryptedRedirect(parsed.trimmed)) {
       return { status: 'unchanged', originalUrl: parsed.trimmed,
         classification: 'encrypted_redirect', message: 'Open this result, then clean the destination URL.' };
     }
     const result = performClean(engine, parsed.trimmed, 0, options);
+    if (/^https?:\/\/vm\.tiktok\.com\/[^?#\s\\]+/i.test(result?.cleanedUrl || parsed.trimmed)) {
+      return { originalUrl: parsed.trimmed, cleanedUrl: parsed.trimmed, removedQueryParameters: [],
+        ...result, status: 'unresolved', classification: 'tiktok_share',
+        message: 'The destination is hidden. This tool does not contact TikTok. If you trust the link, clean the full video URL instead.' };
+    }
     if (isUnresolvedRedditShare(result?.cleanedUrl || parsed.trimmed)) {
       return { originalUrl: parsed.trimmed, cleanedUrl: parsed.trimmed, removedQueryParameters: [],
         ...result, status: 'unresolved', classification: 'reddit_share',

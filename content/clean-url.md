@@ -3,10 +3,10 @@ title: "Clean a URL Online - Tacita Labs"
 description: "Paste a URL and remove known tracking parameters locally in your browser. The URL you paste is not uploaded, logged, or sent to Tacita Labs."
 url: "/clean-url.html"
 styles:
-  - "/urlstrip/tool.css?v=20261205.1"
+  - "/urlstrip/tool.css?v=20261221.1"
 scripts:
-  - "/urlstrip/cleaner.js?v=20261205.1"
-  - "/urlstrip/tool.js?v=20261205.1"
+  - "/urlstrip/cleaner.js?v=20261221.1"
+  - "/urlstrip/tool.js?v=20261221.1"
 ---
 
 {{< eyebrow >}}URLStrip Web Tool{{< /eyebrow >}}
@@ -23,6 +23,10 @@ Works with `http://` and `https://` links.
 
 {{< urlstrip-tool >}}
 {{% /card %}}
+
+## What came off the link?
+
+See [X’s a parameter](/trackers/x-a.html) and [YouTube’s si parameter](/trackers/youtube-si.html) for examples of what URLStrip removes and what stays.
 
 ## Privacy promise
 

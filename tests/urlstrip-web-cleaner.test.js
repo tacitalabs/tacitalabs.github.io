@@ -44,6 +44,27 @@ for (const channel of ['stable','beta']) test('Reddit offline handling: ' + chan
   )});
   const engine = URLStrip.createEngine(project('data.min.json'), project('urlstrip-supplementary.json'));
   const run = url => URLStrip.cleanUrl(engine, url);
+  const x = 'https://x.com/example/status/1234567890123456789';
+  assert.equal(run(x + '?a=sample&lang=en').cleanedUrl, x + '?lang=en');
+  for (const base of [x.replace('x.com', 'twitter.com'), x + '/photo/1']) {
+    const input = base + '?a=sample&lang=en';
+    assert.equal(run(input).cleanedUrl || run(input).originalUrl, input);
+  }
+  assert.equal(run('https://youtu.be/Example1234?si=sample&t=42').cleanedUrl, 'https://youtu.be/Example1234?t=42');
+  const wrapper = 'https://linkedin.com/safety/go?url=';
+  const target = encodeURIComponent('https://example.org/a?utm_source=news&page=2');
+  for (const prefix of [wrapper, wrapper.replace('linkedin', 'www.linkedin')]) {
+    assert.equal(run(prefix + target).originalUrl, prefix + target);
+    assert.equal(run(prefix + target).directUrl, 'https://example.org/a?page=2');
+  }
+  for (const bad of [target + '&url=x', target + '&%75rl=x', 'javascript:alert(1)', 'https://user@example.org',
+                     'https://example.org:443/', encodeURIComponent(wrapper + target), 'https://vm.tiktok.com/example',
+                     'https://example.org/?next=https%253A%252F%252Fevil.invalid']) assert.ok(!run(wrapper + bad).directUrl);
+  for (const short of ['https://vm.tiktok.com/Synthetic/', 'https://vm.tiktok.com/Synthetic/?utm_source=news']) {
+    assert.equal(run(short).status, 'unresolved');
+    assert.equal(run(short).classification, 'tiktok_share');
+  }
+  assert.notEqual(run('https://vm.tiktok.com.invalid/test').status, 'unresolved');
   const state = 'context=3&sort=top&t=week&q=raw%2f+a&after=t3_A&before=t3_B&limit=5&correlator=keep#part%2f';
   const trackers = 'correlation_id=X&share_id=X&ref=X&ref_source=X&ref_campaign=X&rdt_cid=X&utm_source=X';
   for (const path of ['/r/Synthetic/comments/abc/title/', '/r/Synthetic/comments/abc/title/def/']) {
