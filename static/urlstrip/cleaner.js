@@ -301,7 +301,7 @@
       if (!/^https:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}(?:[/?#][!-~]*)?$/.test(target)) return null;
       if (/[\\\x00-\x1f\x7f]|%(?:25|0a|0d|5c)|(?:https?|javascript|data):/i.test(decodeURIComponent(target.slice(8)))) return null;
       const host = new URL(target).hostname;
-      if (/(^|\.)(linkedin\.com|lnkd\.in|vm\.tiktok\.com|localhost|local|a\.co|ebay\.io)$/.test(host)
+      if (/(^|\.)(linkedin\.com|lnkd\.in|vm\.tiktok\.com|localhost|local|a\.co|ebay\.io|bit\.ly|tinyurl\.com|t\.co)$/.test(host)
           || isUnresolvedRedditShare(target)) return null;
       const cleaned = performClean(engine, target, 0, {})?.cleanedUrl || target;
       return cleaned.split('?')[0] === target.split('?')[0] ? cleaned : null;

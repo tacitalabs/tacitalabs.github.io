@@ -58,7 +58,7 @@ for (const channel of ['stable','beta']) test('Reddit offline handling: ' + chan
     assert.equal(run(prefix + target).directUrl, 'https://example.org/a?page=2');
   }
   for (const bad of [target + '&url=x', target + '&%75rl=x', 'javascript:alert(1)', 'https://user@example.org',
-                     'https://example.org:443/', encodeURIComponent(wrapper + target), 'https://vm.tiktok.com/example',
+                     'https://example.org:443/', encodeURIComponent(wrapper + target), 'https://vm.tiktok.com/example', 'https://bit.ly/demo',
                      'https://example.org/?next=https%253A%252F%252Fevil.invalid']) assert.ok(!run(wrapper + bad).directUrl);
   for (const short of ['https://vm.tiktok.com/Synthetic/', 'https://vm.tiktok.com/Synthetic/?utm_source=news']) {
     assert.equal(run(short).status, 'unresolved');
