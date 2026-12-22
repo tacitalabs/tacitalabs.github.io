@@ -46,14 +46,16 @@ public release.
 
 ## URLStrip desktop downloads {#urlstrip-desktop}
 
-{{< button href="/urlstrip/releases/1.5.4-build34/URLStrip-1.5.4-Build34-macOS-universal.dmg" >}}Download URLStrip for macOS{{< /button >}}
-{{< button href="/urlstrip/releases/1.5.4-build34/URLStrip-1.5.4-Build34-windows-x64-setup.exe" >}}Download URLStrip for Windows{{< /button >}}
+{{< button href="/urlstrip/releases/1.5.5-build35/URLStrip-1.5.5-Build35-macOS-universal.dmg" >}}Download URLStrip for macOS{{< /button >}}
+{{< button href="/urlstrip/releases/1.5.5-build35/URLStrip-1.5.5-Build35-windows-x64-setup.exe" >}}Download URLStrip for Windows{{< /button >}}
 
-**URLStrip 1.5.4 Build 34** is free for macOS (Apple Silicon and Intel) and Windows (x64).
+**URLStrip 1.5.5 Build 35** is free for macOS (Apple Silicon and Intel) and Windows (x64).
 
-Build 34 warns when a Reddit share link hides its destination, even if URLStrip
-removed visible tracking parameters. URLStrip does not contact Reddit to expand
-these links. If you choose to open one, clean the destination URL before sharing.
+Cleaning stays local by default. In **Optional Network Actions**, choose
+whether to resolve supported Instagram, Threads and Amazon links automatically.
+Reddit, eBay and TikTok have separate switches, all off by default. You can also
+resolve a single link. The matching service sees your IP address and share URL
+and may count a visit.
 
 {{% card %}}
 
@@ -63,13 +65,13 @@ Native macOS desktop build for Apple Silicon and Intel Macs. Includes URL
 cleaning, local Command Guard warnings for risky terminal commands copied to
 the clipboard, and an optional command-line tool.
 
-SHA-256: `c1fac6a54b3343e506974615b351624cf4a93e81422642e1e8c884ec96f1df12`
+SHA-256: `fb30d2eac26f58b42513bb0cf145c1a2c2c1b021178e85da51b7b499208f6009`
 
-Verify: `shasum -a 256 URLStrip-1.5.4-Build34-macOS-universal.dmg`
+Verify: `shasum -a 256 URLStrip-1.5.5-Build35-macOS-universal.dmg`
 
 Developer ID signed, Apple notarized, and stapled. Includes an optional macOS
 command-line tool. Install it from **Advanced Settings** in the app, then run
-`urlstrip --help`. [Read the Build 34 release notes](/urlstrip/releases/1.5.4.html).
+`urlstrip --help`. [Read the Build 35 release notes](/urlstrip/releases/1.5.5.html).
 
 {{% /card %}}
 {{% card %}}
@@ -78,9 +80,9 @@ command-line tool. Install it from **Advanced Settings** in the app, then run
 
 Windows desktop release with the same local-cleaning model.
 
-SHA-256: `f2702b58b803383d3dd4d7289d734d5dd94e19c026f2f8ded6f22b545f6a831c`
+SHA-256: `9a5e18e791b6f8cd8df6570599be23c7f238f9614481c47523e42e363003207a`
 
-Verify: `certutil -hashfile URLStrip-1.5.4-Build34-windows-x64-setup.exe sha256`
+Verify: `certutil -hashfile URLStrip-1.5.5-Build35-windows-x64-setup.exe sha256`
 
 Command Guard watches copied shell, PowerShell, and command-line snippets for
 risky patterns such as remote download-and-execute chains, encoded payloads,
@@ -113,4 +115,4 @@ Want to try URLStrip before installing? Use the [browser-based URL cleaner](/cle
 Beta testing URLStrip? See the [tester guide](/beta-testing.html) for
 what to try and what to report.
 
-Checksums: [URLStrip 1.5.4 Build 34 SHA256SUMS](/urlstrip/releases/1.5.4-build34/SHA256SUMS)
+Checksums: [URLStrip 1.5.5 Build 35 SHA256SUMS](/urlstrip/releases/1.5.5-build35/SHA256SUMS)
