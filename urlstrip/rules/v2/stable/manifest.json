@@ -1,0 +1,29 @@
+{
+  "product": "URLStrip",
+  "kind": "rules",
+  "schemaVersion": 2,
+  "channel": "stable",
+  "currentVersion": "2026.11.18.2",
+  "publishedAt": "2026-12-01T16:45:54.251Z",
+  "files": [
+    {
+      "kind": "clearurls",
+      "path": "data.min.json",
+      "url": "https://www.tacitalabs.com/urlstrip/rules/v2/stable/2026.11.18.2/data.min.json",
+      "sha256": "5edecb154aa023560c78a580e71014cc5631f2bc66efa1440cdf750aa21a07a3",
+      "bytes": 137744
+    },
+    {
+      "kind": "urlstrip-supplementary",
+      "path": "urlstrip-supplementary.json",
+      "url": "https://www.tacitalabs.com/urlstrip/rules/v2/stable/2026.11.18.2/urlstrip-supplementary.json",
+      "sha256": "b08fe0fff286bd865e8991a4242d1f58719903cb2d6249783126782d8d1b3df1",
+      "bytes": 44404
+    }
+  ],
+  "notes": [
+    "Owner-approved Stable promotion of exactly the 2026.11.17.1 global campaign_id/ad_id removal and 2026.11.18.2 Instagram Stories hvrq removal.",
+    "Preserves filter.v.availability and other functional state. All earlier rules unchanged; no other Beta delta included.",
+    "V2-capable clients only. Legacy v1 feeds and Beta unchanged. No app release."
+  ]
+}

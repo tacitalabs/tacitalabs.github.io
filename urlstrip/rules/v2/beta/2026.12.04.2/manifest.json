@@ -1,0 +1,30 @@
+{
+  "product": "URLStrip",
+  "kind": "rules",
+  "schemaVersion": 2,
+  "channel": "beta",
+  "currentVersion": "2026.12.04.2",
+  "publishedAt": "2026-12-04T15:13:23.116Z",
+  "files": [
+    {
+      "kind": "clearurls",
+      "path": "data.min.json",
+      "url": "https://www.tacitalabs.com/urlstrip/rules/v2/beta/2026.12.04.2/data.min.json",
+      "sha256": "5edecb154aa023560c78a580e71014cc5631f2bc66efa1440cdf750aa21a07a3",
+      "bytes": 137744
+    },
+    {
+      "kind": "urlstrip-supplementary",
+      "path": "urlstrip-supplementary.json",
+      "url": "https://www.tacitalabs.com/urlstrip/rules/v2/beta/2026.12.04.2/urlstrip-supplementary.json",
+      "sha256": "57b02662052c9206f645cb86e447441c25fd11f93fa9dfe0c00ee42eb9785779",
+      "bytes": 45822
+    }
+  ],
+  "notes": [
+    "Owner-authorized removal-first cleanup of 15 exact reported eBay item metadata names; purposes unverified, not classified as tracking.",
+    "Limited to HTTPS ebay.com and www.ebay.com numeric item routes. Preserve var, quantity, unrelated keys and exact untouched query bytes.",
+    "Adds one provider to authenticated v2 Beta 2026.12.04.1; every prior rule and the earlier mkevt/mkcid cleanup remain unchanged.",
+    "V2-capable clients only. Stable and legacy v1 feeds unchanged. No app release."
+  ]
+}
