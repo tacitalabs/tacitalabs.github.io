@@ -4,13 +4,17 @@ description: "Download Tacita Labs apps: Infobreaker (public beta) for macOS and
 url: "/download.html"
 ---
 
-# Download the tools.
+# Downloads
+
+{{< button href="#urlstrip-desktop" style="secondary" >}}URLStrip for desktop{{< /button >}}
+{{< button href="#urlstrip-ios" style="secondary" >}}URLStrip for iOS and iPadOS{{< /button >}}
+{{< button href="#infobreaker" style="secondary" >}}Infobreaker beta{{< /button >}}
 
 Both Tacita Labs apps are downloaded directly — no account, no signup.
 Desktop releases are published with direct links and published SHA-256
 hashes so you can verify the integrity of what you've downloaded.
 
-## Infobreaker - public beta
+## Infobreaker - public beta {#infobreaker}
 
 Infobreaker is a [local-first data broker removal tool](/infobreaker.html),
 available in public beta for macOS (Intel and Apple Silicon) and Windows
@@ -27,23 +31,9 @@ reports: [infobreaker@tacitalabs.com](mailto:infobreaker@tacitalabs.com).
 
 ---
 
-## URLStrip - free to download and use.
-
-The current synchronized desktop release is URLStrip 1.5.4 Build 34 for macOS
-and Windows.
-
-Build 34 warns when a Reddit share link hides its destination, even if URLStrip
-removed visible tracking parameters. URLStrip does not contact Reddit to expand
-these links. If you choose to open one, clean the destination URL before sharing.
-
-URLStrip for iOS and iPadOS is available on the App Store. TestFlight
-remains available for people who want the newest beta builds. Desktop releases
-are published with direct links and SHA-256 hashes so people can verify the
-integrity of what they've downloaded.
+## URLStrip for iOS and iPadOS {#urlstrip-ios}
 
 {{% card %}}
-### iOS / iPadOS - App Store
-
 Get the public URLStrip release from the App Store. TestFlight stays
 open for beta testers who want the newest builds before they reach the
 public release.
@@ -53,6 +43,18 @@ public release.
 [Join the URLStrip TestFlight beta](https://testflight.apple.com/join/REgaBTbe)
 
 {{% /card %}}
+
+## URLStrip desktop downloads {#urlstrip-desktop}
+
+{{< button href="/urlstrip/releases/1.5.4-build34/URLStrip-1.5.4-Build34-macOS-universal.dmg" >}}Download URLStrip for macOS{{< /button >}}
+{{< button href="/urlstrip/releases/1.5.4-build34/URLStrip-1.5.4-Build34-windows-x64-setup.exe" >}}Download URLStrip for Windows{{< /button >}}
+
+**URLStrip 1.5.4 Build 34** is free for macOS (Apple Silicon and Intel) and Windows (x64).
+
+Build 34 warns when a Reddit share link hides its destination, even if URLStrip
+removed visible tracking parameters. URLStrip does not contact Reddit to expand
+these links. If you choose to open one, clean the destination URL before sharing.
+
 {{% card %}}
 
 ### macOS - Universal (Apple Silicon + Intel)
@@ -60,8 +62,6 @@ public release.
 Native macOS desktop build for Apple Silicon and Intel Macs. Includes URL
 cleaning, local Command Guard warnings for risky terminal commands copied to
 the clipboard, and an optional command-line tool.
-
-[Download URLStrip 1.5.4 (Build 34) for macOS](/urlstrip/releases/1.5.4-build34/URLStrip-1.5.4-Build34-macOS-universal.dmg)
 
 SHA-256: `c1fac6a54b3343e506974615b351624cf4a93e81422642e1e8c884ec96f1df12`
 
@@ -77,8 +77,6 @@ command-line tool. Install it from **Advanced Settings** in the app, then run
 ### Windows - x64
 
 Windows desktop release with the same local-cleaning model.
-
-[Download URLStrip 1.5.4 (Build 34) for Windows](/urlstrip/releases/1.5.4-build34/URLStrip-1.5.4-Build34-windows-x64-setup.exe)
 
 SHA-256: `f2702b58b803383d3dd4d7289d734d5dd94e19c026f2f8ded6f22b545f6a831c`
 

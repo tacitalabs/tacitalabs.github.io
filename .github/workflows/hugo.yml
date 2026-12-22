@@ -69,6 +69,9 @@ jobs:
             --minify \
             --baseURL "https://www.tacitalabs.com/"
 
+      - name: Verify URLStrip desktop update destination
+        run: node tests/urlstrip-desktop-download.test.js
+
       - name: Verify Infobreaker broker guides
         run: node tests/infobreaker-broker-guides.test.js
 

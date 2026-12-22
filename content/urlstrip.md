@@ -140,7 +140,7 @@ Want to try it without installing anything? Use the [browser-based URL cleaner](
 
 ## Free to download and use. {#downloads}
 
-URLStrip for iOS and iPadOS is available on the App Store. The TestFlight beta remains available for people who want the newest builds before they reach the public release. Current desktop releases are available on the [download page](/download.html#urlstrip---free-to-download-and-use) and mirrored in the [public URLStrip release repository](https://github.com/tacitalabs/urlstrip/releases), with published SHA-256 hashes so people can verify the integrity of what they've downloaded.
+URLStrip for iOS and iPadOS is available on the App Store. The TestFlight beta remains available for people who want the newest builds before they reach the public release. Current desktop releases are available on the [download page](/download.html#urlstrip-desktop) and mirrored in the [public URLStrip release repository](https://github.com/tacitalabs/urlstrip/releases), with published SHA-256 hashes so people can verify the integrity of what they've downloaded.
 
 {{% card %}}
 **iOS / iPadOS - App Store**
@@ -155,7 +155,7 @@ Get the public URLStrip release from the App Store. TestFlight stays open for be
 {{% card %}}
 **macOS - Universal (Apple Silicon + Intel)**
 
-{{< button href="/download.html#macos---universal-apple-silicon--intel" style="primary" >}}Download URLStrip for macOS{{< /button >}}
+{{< button href="/download.html#urlstrip-desktop" style="primary" >}}Download URLStrip for macOS{{< /button >}}
 
 Developer ID signed, Apple notarized, and stapled. Includes local URL cleaning,
 Command Guard, and an optional command-line tool. The download page has the
@@ -165,7 +165,7 @@ current release, installation details, and SHA-256 checksum.
 {{% card %}}
 **Windows - x64**
 
-{{< button href="/download.html#windows---x64" style="primary" >}}Download URLStrip for Windows{{< /button >}}
+{{< button href="/download.html#urlstrip-desktop" style="primary" >}}Download URLStrip for Windows{{< /button >}}
 
 Signed with Azure Trusted Signing. Includes local URL cleaning and Command
 Guard. The download page has the current release, installation details, and
