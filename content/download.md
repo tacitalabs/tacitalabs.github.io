@@ -80,7 +80,7 @@ command-line tool. Install it from **Advanced Settings** in the app, then run
 
 Windows desktop release with the same local-cleaning model.
 
-SHA-256: `9a5e18e791b6f8cd8df6570599be23c7f238f9614481c47523e42e363003207a`
+SHA-256: `a8f067580dd50c31eba2d858a6b1523b83b51e1a455c9c5006625bc739c8da6e`
 
 Verify: `certutil -hashfile URLStrip-1.5.5-Build35-windows-x64-setup.exe sha256`
 
