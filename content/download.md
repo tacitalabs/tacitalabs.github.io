@@ -46,10 +46,15 @@ public release.
 
 ## URLStrip desktop downloads {#urlstrip-desktop}
 
-{{< button href="/urlstrip/releases/1.5.5-build35/URLStrip-1.5.5-Build35-macOS-universal.dmg" >}}Download URLStrip for macOS{{< /button >}}
-{{< button href="/urlstrip/releases/1.5.5-build35/URLStrip-1.5.5-Build35-windows-x64-setup.exe" >}}Download URLStrip for Windows{{< /button >}}
+{{< button href="/urlstrip/releases/1.5.6-build36/URLStrip-1.5.6-Build36-macOS-universal.dmg" >}}Download URLStrip for macOS{{< /button >}}
+{{< button href="/urlstrip/releases/1.5.6-build36/URLStrip-1.5.6-Build36-windows-x64-setup.exe" >}}Download URLStrip for Windows{{< /button >}}
 
-**URLStrip 1.5.5 Build 35** is free for macOS (Apple Silicon and Intel) and Windows (x64).
+**URLStrip 1.5.6 Build 36** is free for macOS (Apple Silicon and Intel) and Windows (x64).
+
+Known X post share codes and escaped campaign names are cleaned offline.
+Aggressive X post cleaning is off by default. Turning it on may remove useful
+parameters from supported x.com posts, but keeps recognized language, playback
+and accessibility controls.
 
 Cleaning stays local by default. In **Optional Network Actions**, choose
 whether to resolve supported Instagram, Threads and Amazon links automatically.
@@ -65,13 +70,13 @@ Native macOS desktop build for Apple Silicon and Intel Macs. Includes URL
 cleaning, local Command Guard warnings for risky terminal commands copied to
 the clipboard, and an optional command-line tool.
 
-SHA-256: `fb30d2eac26f58b42513bb0cf145c1a2c2c1b021178e85da51b7b499208f6009`
+SHA-256: `ccc934cbfd95298e193aa77c14b8d5384810fe5941b8b81f4bd14303a8f59868`
 
-Verify: `shasum -a 256 URLStrip-1.5.5-Build35-macOS-universal.dmg`
+Verify: `shasum -a 256 URLStrip-1.5.6-Build36-macOS-universal.dmg`
 
 Developer ID signed, Apple notarized, and stapled. Includes an optional macOS
 command-line tool. Install it from **Advanced Settings** in the app, then run
-`urlstrip --help`. [Read the Build 35 release notes](/urlstrip/releases/1.5.5.html).
+`urlstrip --help`. [Read the Build 36 release notes](/urlstrip/releases/1.5.6.html).
 
 {{% /card %}}
 {{% card %}}
@@ -80,9 +85,9 @@ command-line tool. Install it from **Advanced Settings** in the app, then run
 
 Windows desktop release with the same local-cleaning model.
 
-SHA-256: `a8f067580dd50c31eba2d858a6b1523b83b51e1a455c9c5006625bc739c8da6e`
+SHA-256: `c3afe863dc243a11545e866e7924c26c1dd034f857545dfff9a3a65859924a1a`
 
-Verify: `certutil -hashfile URLStrip-1.5.5-Build35-windows-x64-setup.exe sha256`
+Verify: `certutil -hashfile URLStrip-1.5.6-Build36-windows-x64-setup.exe sha256`
 
 Command Guard watches copied shell, PowerShell, and command-line snippets for
 risky patterns such as remote download-and-execute chains, encoded payloads,
@@ -115,4 +120,4 @@ Want to try URLStrip before installing? Use the [browser-based URL cleaner](/cle
 Beta testing URLStrip? See the [tester guide](/beta-testing.html) for
 what to try and what to report.
 
-Checksums: [URLStrip 1.5.5 Build 35 SHA256SUMS](/urlstrip/releases/1.5.5-build35/SHA256SUMS)
+Checksums: [URLStrip 1.5.6 Build 36 SHA256SUMS](/urlstrip/releases/1.5.6-build36/SHA256SUMS)
