@@ -287,6 +287,22 @@
     return input.startsWith(prefix) && input.length > prefix.length;
   }
 
+  const xAliases = new Set('2A 2N 5F 9W AN Dk EC I9 Ki LW M5 Ob Ow P7 R5 RO SJ WB wN Yg'.split(' '));
+  const reserved = new Set('i home explore search notifications messages settings compose intent share login logout signup account accounts oauth auth api help about privacy tos jobs download hashtag topics lists communities premium bookmarks connect connect_people following followers status statuses widgets ads business support admin user users twitter x'.split(' '));
+  const controls = new Set('lang language locale t time start end autoplay muted mute loop cc captions subtitles accessibility alt'.split(' '));
+  const protectedKeys = new Set('sig signature hmac x-amz-signature x-goog-signature oauth_signature signed sign policy key-pair-id x-amz-credential x-goog-credential token access_token id_token auth authorization oauth_token code state jwt api_key key session session_id auth_token'.split(' '));
+
+  function xPost(raw) {
+    const match = /^https:\/\/[xX]\.[cC][oO][mM]\/([A-Za-z0-9_]{1,15})\/status\/[1-9][0-9]{0,19}(?:\/(?:photo|video)\/[1-4])?\/?\?/.exec(raw);
+    if (!match || reserved.has(match[1].toLowerCase()) || /[^\x21-\x7e]/.test(raw)) return false;
+    try { decodeURIComponent(raw); return true; } catch (_) { return false; }
+  }
+
+  function ruleName(name) {
+    return /^utm\\_(?:source|medium|campaign|term|content|id|source_platform|creative_format|marketing_tactic)$/i.test(name)
+      ? name.toLowerCase().replace('\\', '') : name;
+  }
+
   function performClean(engine, trimmed, depth, options = {}) {
     if (isEncryptedRedirect(trimmed)) return null;
     let currentURL = trimmed;
@@ -347,14 +363,30 @@
       return null;
     }
 
-    const entries = rawQueryEntries(url);
+    const post = currentURL === trimmed && xPost(currentURL);
+    const wire = currentURL.split('#', 1)[0];
+    const query = wire.indexOf('?');
+    const entries = rawQueryEntries(post ? { search: wire.slice(query) } : url);
+    const escaped = entries.some(([key]) => ruleName(key) !== key);
+    if ((post || escaped) && entries.some(([key]) => protectedKeys.has(key.toLowerCase()))) return null;
+    let policyRemoved = 0;
     const redditChallengeParams = redditJSChallengeParamsToStrip(url, entries);
     const googleSearchParams = googleSearchParamsToStrip(url);
     const filtered = [];
     const removedQueryParameters = [];
 
     for (const [name, value, rawToken] of entries) {
+      const key = ruleName(name);
+      const lower = name.toLowerCase();
+      if (post && controls.has(lower) && (lower !== 't' || /^[0-9]+$/.test(value))) {
+        filtered.push(rawToken);
+        continue;
+      }
       let strip = null;
+
+      if (post && xAliases.has(name) && /^[A-Za-z0-9]{2}=[A-Za-z0-9_-]{19}$/.test(rawToken)) {
+        strip = { ruleID: 'socialMedia:x_share:' + name, category: CATEGORIES.socialMedia };
+      }
 
       if (redditChallengeParams.has(name)) {
         strip = { ruleID: `${CATEGORIES.socialMedia}:reddit_js_challenge:${name}`, category: CATEGORIES.socialMedia };
@@ -367,12 +399,17 @@
       if (!strip) {
         for (const provider of matching) {
           if (isException(currentURL, provider)) continue;
-          strip = shouldStripParam(name, provider);
+          strip = shouldStripParam(key, provider);
           if (strip) break;
         }
       }
 
-      if (!strip) strip = shouldStripFallback(engine, name);
+      if (!strip) strip = shouldStripFallback(engine, key);
+      if (!strip && post && options.aggressiveXPosts === true && rawToken) {
+        policyRemoved++;
+        removedQueryParameters.push(name);
+        continue;
+      }
 
       if (strip) {
         matchedRuleIDs.push(strip.ruleID);
@@ -396,7 +433,9 @@
 
     // Parsing alone is not a cleaning action: serialization can erase empty
     // userinfo, explicit default ports, or other untouched URL spelling.
-    const cleanedString = removedQueryParameters.length > 0 || googleLocalFragmentRemoved
+    const cleanedString = (post || escaped) && removedQueryParameters.length && !googleLocalFragmentRemoved
+      ? wire.slice(0, query) + (filtered.length ? '?' + filtered.join('&') : '') + currentURL.slice(wire.length)
+      : removedQueryParameters.length > 0 || googleLocalFragmentRemoved
       ? url.toString() : currentURL;
     const privacyRedirect = null; // Third-party privacy viewers are retired.
     const finalString = privacyRedirect ? privacyRedirect.redirectedUrl : cleanedString;
@@ -408,6 +447,7 @@
       status: 'cleaned',
       originalUrl: trimmed,
       cleanedUrl: finalString,
+      ...(policyRemoved ? { policyRemoved } : {}),
       paramsRemoved: removedQueryParameters.length + rawRulesApplied + fragmentRulesApplied,
       removedQueryParameters,
       matchedRuleIds: matchedRuleIDs,

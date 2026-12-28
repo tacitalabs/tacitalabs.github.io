@@ -47,6 +47,18 @@ if (!globalThis.crypto) globalThis.crypto = require('node:crypto').webcrypto;
   elements.get('[data-urlstrip-tool] #urlstrip-input').value='https://example.com/?utm_source=x&keep=1';
   elements.get('[data-urlstrip-clean]').click();
   assert.equal(elements.get('#urlstrip-output').value,'https://example.com/?keep=1');
+  const post = 'https://x.com/example/status/123?lang=en&t=42';
+  elements.get('[data-urlstrip-tool] #urlstrip-input').value = post + '&extra=1&EC=abcdefghijklmnopqrs';
+  elements.get('[data-urlstrip-clean]').click();
+  assert.equal(elements.get('#urlstrip-output').value, post + '&extra=1');
+  const toggle = elements.get('#aggressive-x-posts');
+  toggle.checked = true;
+  toggle.change();
+  assert.equal(elements.get('#urlstrip-output').value, post);
+  assert.equal(elements.get('[data-result-label]').textContent, 'Aggressive X post cleanup');
+  toggle.checked = false;
+  toggle.change();
+  assert.equal(elements.get('#urlstrip-output').value, post + '&extra=1');
   for (const path of ['/s/Synthetic', '/r/Example/s/Synthetic/']) {
     const url = 'https://www.reddit.com' + path;
     for (const suffix of ['', '?utm_source=synthetic']) {

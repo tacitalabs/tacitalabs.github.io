@@ -7,6 +7,7 @@
 
   const input = tool.querySelector('[data-urlstrip-tool] #urlstrip-input') || tool.querySelector('#urlstrip-input');
   const output = tool.querySelector('#urlstrip-output');
+  const aggressive = tool.querySelector('#aggressive-x-posts');
   const cleanButton = tool.querySelector('[data-urlstrip-clean]');
   const clearButton = tool.querySelector('[data-urlstrip-clear]');
   const copyButton = tool.querySelector('[data-urlstrip-copy]');
@@ -84,7 +85,7 @@
     resultPanel.hidden = false;
     resultPanel.className = 'tool-result is-cleaned';
     resultUrlWrap.hidden = false;
-    resultLabel.textContent = result.privacyRedirect
+    resultLabel.textContent = result.policyRemoved ? 'Aggressive X post cleanup' : result.privacyRedirect
       ? 'Privacy rewrite applied'
       : (result.redirectUnwrapped ? 'Redirect unwrapped' : 'Tracking removed');
     output.value = result.cleanedUrl;
@@ -132,7 +133,7 @@
     }
 
     try {
-      const result = window.URLStripWeb.cleanUrl(engine, value);
+      const result = window.URLStripWeb.cleanUrl(engine, value, { aggressiveXPosts: aggressive?.checked === true });
       if (result.status === 'invalid') showInvalid(result);
       else if (result.status === 'unresolved') {
         resultPanel.hidden = false;
@@ -158,6 +159,7 @@
     debounceTimer = setTimeout(runClean, 350);
   });
 
+  aggressive?.addEventListener('change', runClean);
   cleanButton.addEventListener('click', runClean);
 
 
